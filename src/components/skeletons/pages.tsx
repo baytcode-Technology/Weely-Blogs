@@ -51,7 +51,7 @@ export function AuthorsSkeleton() {
       <PageHeader
         eyebrow="Our scholars"
         title="Authors"
-        subtitle="Writers and teachers of this masjid."
+        subtitle="Writers and teachers of സന്ദേശം."
       />
       <CardGrid>
         {Array.from({ length: 6 }, (_, index) => (

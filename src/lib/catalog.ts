@@ -1,3 +1,4 @@
+import { fridayEdition288 } from "@/lib/friday-288";
 import type { Author, Blog, Bundle, Settings, Topic } from "@/lib/types";
 
 const at = (day: string) => `${day}T08:00:00.000Z`;
@@ -18,6 +19,12 @@ const authors: Author[] = [
   ["Sheikh Omar Farooq", "sheikh-omar-farooq", "Scholar", "Specialist in Islamic law and comparative religion."],
   ["Ustadhah Maryam Noor", "ustadhah-maryam-noor", "Family counsellor", "Supports families with Islamic counselling."],
   ["Brother Khalid Saeed", "brother-khalid-saeed", "Youth mentor", "Guides young minds in faith and character."],
+  [
+    "സയ്യിദ് ഹസനി അക്കാദമി",
+    "sayyid-hasani-academy",
+    "പ്രസിദ്ധീകരണം",
+    "വെള്ളിയാഴ്ച്ച പതിപ്പ് പ്രസിദ്ധീകരിക്കുന്നു.",
+  ],
 ].map(([name, slug, role, bio], index) => ({
   id: index + 1,
   name,
@@ -48,6 +55,7 @@ const topicRows: Array<[number, string, string, string]> = [
   [5, "Marriage", "marriage", "Mercy between spouses."],
   [6, "Youth", "youth", "Friendship, time, and good company."],
   [6, "Character", "character", "Promises, honesty, and self-command."],
+  [7, "വെള്ളിയാഴ്ച്ച പതിപ്പ്", "friday-edition", "എല്ലാ വെള്ളിയാഴ്ചയും ഇറങ്ങുന്ന സന്ദേശം."],
 ];
 
 const topics: Topic[] = topicRows.map(([author_id, title, slug, description], index) => ({
@@ -382,6 +390,19 @@ const blogs: Blog[] = seeds.map((seed, index) => ({
   published_at: at(seed.day),
   created_at: at(seed.day),
 }));
+
+blogs.unshift({
+  id: blogs.length + 1,
+  topic_id: topics.length,
+  title: "വെള്ളിയാഴ്ച്ച പതിപ്പ് 288",
+  slug: "friday-edition-288",
+  excerpt: "മുഖലിഖിതം, ജുമുഅ സന്ദേശം, ഖുർആൻ പ്രകാശം, വാർത്ത, ഫിഖ്ഹ് തീരുമാനങ്ങൾ.",
+  content: fridayEdition288,
+  cover_url: null,
+  category_label: "പതിപ്പ് 288",
+  published_at: "2026-12-18T16:00:00.000Z",
+  created_at: "2026-12-18T16:00:00.000Z",
+});
 
 export const catalog: Bundle = { authors, topics, blogs, settings };
 

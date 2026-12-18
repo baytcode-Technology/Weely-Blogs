@@ -22,6 +22,7 @@ import {
   Sheen,
   TextField,
 } from "@/components/admin/ui";
+import { ArticleComposer } from "@/components/admin/article-composer";
 import { initialActionState } from "@/lib/types";
 import type { Author, Blog, Settings, Topic } from "@/lib/types";
 
@@ -218,8 +219,7 @@ export function ArticlesForm({
               defaultValue={(editing?.published_at ?? new Date().toISOString()).slice(0, 10)}
               required
             />
-            <TextField label="Article" name="content" defaultValue={editing?.content ?? ""} multiline rows={12} required />
-            <p className="text-xs text-muted">Start a paragraph with &gt; to turn it into a gold pull quote.</p>
+            <ArticleComposer key={editing?.id ?? "new"} content={editing?.content ?? ""} />
             <SaveButton pending={pending} label={editing ? "Update article" : "Add article"} />
             <FormMessage state={state} />
           </div>

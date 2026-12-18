@@ -9,7 +9,7 @@ import { getBundle } from "@/lib/bundle";
 import { articleCards } from "@/lib/view";
 
 export const metadata: Metadata = {
-  title: { absolute: "Masjid — Blog & News" },
+  title: { absolute: "സന്ദേശം — Blog & News" },
 };
 
 export default function HomePage() {

@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-source), sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-source), var(--font-malayalam-face), var(--font-arabic-face), sans-serif;
+  --font-serif: var(--font-fraunces), var(--font-malayalam-serif), var(--font-arabic-face), Georgia, serif;
+  --font-malayalam: var(--font-malayalam-face), "Noto Sans Malayalam", sans-serif;
+  --font-arabic: var(--font-arabic-face), "Noto Naskh Arabic", serif;
   --color-primary: #14532d;
   --color-primary-hover: #166534;
   --color-secondary: #c5a04a;

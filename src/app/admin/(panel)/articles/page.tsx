@@ -26,7 +26,10 @@ async function ArticlesScreen({
   const bundle = await getBundle();
   return (
     <div>
-      <AdminHeading title="Articles" subtitle="An article lives inside one topic, and that topic belongs to one author." />
+      <AdminHeading
+        title="Articles"
+        subtitle="Add one section per part of a പതിപ്പ്. Those titles become the ഉള്ളടക്കം on the article page."
+      />
       <ArticlesForm
         authors={bundle.authors}
         topics={bundle.topics}

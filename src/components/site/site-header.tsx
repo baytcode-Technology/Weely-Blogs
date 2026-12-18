@@ -11,7 +11,7 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-3">
           <StarMark className="h-8 w-8 text-secondary" />
           <span className="leading-none">
-            <span className="block font-serif text-[1.7rem] tracking-[0.04em] text-primary">MASJID</span>
+            <span className="block font-malayalam text-[1.85rem] leading-none font-semibold text-primary">സന്ദേശം</span>
             <span className="mt-1 block text-[10px] tracking-[0.28em] text-secondary">BLOG & NEWS</span>
           </span>
         </Link>

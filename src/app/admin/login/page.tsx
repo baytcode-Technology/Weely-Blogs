@@ -14,7 +14,7 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-5 py-16">
       <StarMark className="h-10 w-10 text-secondary" />
-      <p className="mt-4 font-serif text-3xl tracking-wide text-primary">MASJID</p>
+      <p className="mt-4 font-malayalam text-3xl leading-none font-semibold text-primary">സന്ദേശം</p>
       <p className="mt-1 text-xs tracking-[0.28em] text-secondary">ADMIN</p>
       {connected ? (
         <LoginForm />

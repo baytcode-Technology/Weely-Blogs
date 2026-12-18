@@ -22,7 +22,7 @@ export function AdminShell({ children, local = false }: { children: ReactNode; l
         <div className="flex items-center gap-3 px-6 py-7">
           <StarMark className="h-7 w-7 text-secondary" />
           <span className="leading-none">
-            <span className="block font-serif text-xl tracking-wide">MASJID</span>
+            <span className="block font-malayalam text-xl leading-none font-semibold">സന്ദേശം</span>
             <span className="mt-1 block text-[10px] tracking-[0.28em] text-secondary">ADMIN</span>
           </span>
         </div>

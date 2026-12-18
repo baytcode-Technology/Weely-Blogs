@@ -47,7 +47,7 @@ async function ArticleScreen({ params }: { params: Promise<{ slug: string }> }) 
         ]}
       />
       <Badge>{article.category}</Badge>
-      <h1 className="mt-4 font-serif text-4xl leading-tight text-ink sm:text-5xl">{article.title}</h1>
+      <h1 className="mt-4 font-serif text-4xl leading-snug text-ink sm:text-5xl">{article.title}</h1>
       <div className="mt-5 flex items-center gap-3">
         <Avatar name={article.authorName} src={article.authorAvatar} className="h-10 w-10 text-sm" />
         <div>

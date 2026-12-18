@@ -55,10 +55,12 @@ export function Avatar({
 }
 
 export function Badge({ children, className }: { children: ReactNode; className?: string }) {
+  const latin = typeof children === "string" && /^[\p{Script=Latin}0-9\s&.'’-]+$/u.test(children);
   return (
     <span
       className={cn(
-        "inline-flex rounded-full bg-secondary px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white uppercase",
+        "inline-flex rounded-full bg-secondary px-2.5 py-1 font-semibold text-white",
+        latin ? "text-[10px] tracking-[0.14em] uppercase" : "text-xs tracking-normal",
         className,
       )}
     >
