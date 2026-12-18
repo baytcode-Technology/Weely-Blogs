@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-source), sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --color-primary: #14532d;
+  --color-primary-hover: #166534;
+  --color-secondary: #c5a04a;
+  --color-secondary-soft: #f5eedb;
+  --color-ink: #1f2937;
+  --color-muted: #6b7280;
+  --color-ivory: #f8faf5;
+  --color-card: #ffffff;
+  --color-line: #e5ede5;
+  --color-success: #16a34a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23e4ece3' stroke-width='1.25'%3E%3Crect x='68' y='68' width='44' height='44' transform='rotate(45 90 90)'/%3E%3Crect x='68' y='68' width='44' height='44'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ivory);
+  background-image: var(--star-tile);
+  background-size: 240px 240px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #f5eedb;
+  color: #14532d;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 100%;
+  background: #c5a04a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.06);
+}
+
+.rise {
+  animation: rise 0.55s ease both;
+}
+
+.skeleton {
+  background-image: linear-gradient(
+    90deg,
+    #e5ede5 0%,
+    #f8faf5 42%,
+    #f5eedb 50%,
+    #f8faf5 58%,
+    #e5ede5 100%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .skeleton,
+  .nav-link::after,
+  .card-lift {
+    animation: none;
+    transition: none;
+  }
+
+  .card-lift:hover,
+  .group:hover img {
+    transform: none;
+  }
 }

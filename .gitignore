@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local admin saves when Supabase is not connected
+/data/store.json
+/public/uploads
 
 # vercel
 .vercel
