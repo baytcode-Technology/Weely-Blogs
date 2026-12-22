@@ -43,7 +43,7 @@ async function SearchScreen({
   const total = results.authors.length + results.topics.length + results.articles.length;
   return (
     <div className="rise">
-      <h1 className="font-serif text-4xl text-primary sm:text-5xl">Results for “{query}”</h1>
+      <h1 className="font-serif text-4xl leading-snug text-primary sm:text-5xl">Results for “{query}”</h1>
       <p className="mt-2 text-muted">
         {total} {total === 1 ? "match" : "matches"}
       </p>

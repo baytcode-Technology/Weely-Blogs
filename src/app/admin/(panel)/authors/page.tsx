@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { AuthorsForm } from "@/components/admin/forms";
 import { RecordAdminSkeleton } from "@/components/admin/skeletons";
 import { AdminHeading } from "@/components/admin/ui";
+import { adminCopy } from "@/lib/admin-copy";
+import { getAdminLang } from "@/lib/admin-lang";
 import { getBundle } from "@/lib/bundle";
 
 export default function AuthorsAdminPage() {
@@ -13,10 +15,11 @@ export default function AuthorsAdminPage() {
 }
 
 async function AuthorsScreen() {
-  const bundle = await getBundle();
+  const [bundle, lang] = await Promise.all([getBundle(), getAdminLang()]);
+  const copy = adminCopy(lang);
   return (
     <div>
-      <AdminHeading title="Authors" subtitle="The people whose topics and articles fill the library." />
+      <AdminHeading title={copy.authorsTitle} subtitle={copy.authorsSubtitle} />
       <AuthorsForm authors={bundle.authors} />
     </div>
   );

@@ -10,8 +10,8 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[4.5rem] w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-3">
           <StarMark className="h-8 w-8 text-secondary" />
-          <span className="leading-none">
-            <span className="block font-malayalam text-[1.85rem] leading-none font-semibold text-primary">സന്ദേശം</span>
+          <span className="leading-snug">
+            <span className="block font-malayalam text-[1.85rem] leading-snug font-semibold text-primary">സന്ദേശം</span>
             <span className="mt-1 block text-[10px] tracking-[0.28em] text-secondary">BLOG & NEWS</span>
           </span>
         </Link>
@@ -23,7 +23,7 @@ export function SiteHeader() {
             <SearchIcon />
           </Link>
           <Suspense fallback={<SearchFieldFallback className="hidden w-72 md:block" />}>
-            <SearchField className="hidden w-56 md:block lg:w-72" />
+            <SearchField className="hidden w-72 md:block" />
           </Suspense>
         </div>
       </div>

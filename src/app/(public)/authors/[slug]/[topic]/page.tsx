@@ -43,7 +43,7 @@ async function TopicScreen({ params }: { params: Promise<{ slug: string; topic: 
       />
       <p className="text-xs font-semibold tracking-[0.24em] text-secondary uppercase">Topic</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-serif text-5xl text-primary sm:text-6xl">{topic.title}</h1>
+        <h1 className="font-serif text-5xl leading-snug text-primary sm:text-6xl">{topic.title}</h1>
         <Avatar name={author.name} src={author.avatar_url} className="h-14 w-14 text-lg" />
       </div>
       <p className="mt-3 max-w-2xl text-lg text-muted">

@@ -14,7 +14,7 @@ export function AuthorCardView({ author, index = 0 }: { author: AuthorCard; inde
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <Avatar name={author.name} src={author.avatar_url} className="h-28 w-28 text-2xl" />
-      <span className="mt-5 font-serif text-2xl text-ink">{author.name}</span>
+      <span className="mt-5 font-serif text-2xl leading-snug text-ink">{author.name}</span>
       <span className="mt-1 text-sm text-muted">{author.role}</span>
       <span className="mt-3 line-clamp-2 text-sm leading-6 text-muted">{author.bio}</span>
       <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-secondary-soft px-3 py-1 text-xs font-medium text-primary">

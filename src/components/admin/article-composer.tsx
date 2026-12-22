@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { fieldClass, Label } from "@/components/admin/ui";
+import { useAdminLang } from "@/components/admin/lang";
 import { readEdition, writeEdition, type EditionSection } from "@/lib/format";
 
 const emptySection = (): EditionSection => ({ title: "", byline: "", body: "" });
@@ -12,6 +13,7 @@ function insert(body: string, snippet: string) {
 }
 
 export function ArticleComposer({ content }: { content: string }) {
+  const { copy } = useAdminLang();
   const initial = readEdition(content);
   const [intro, setIntro] = useState(initial.intro);
   const [sections, setSections] = useState(initial.sections);
@@ -25,10 +27,10 @@ export function ArticleComposer({ content }: { content: string }) {
     setSections((current) => {
       const next = index + direction;
       if (next < 0 || next >= current.length) return current;
-      const copy = [...current];
-      const [item] = copy.splice(index, 1);
-      copy.splice(next, 0, item);
-      return copy;
+      const copySections = [...current];
+      const [item] = copySections.splice(index, 1);
+      copySections.splice(next, 0, item);
+      return copySections;
     });
   }
 
@@ -36,18 +38,18 @@ export function ArticleComposer({ content }: { content: string }) {
     <div className="space-y-4">
       <input type="hidden" name="content" value={writeEdition(intro, sections)} />
       <div>
-        <Label htmlFor="edition-intro">Opening line</Label>
+        <Label htmlFor="edition-intro">{copy.openingLine}</Label>
         <textarea
           id="edition-intro"
           rows={2}
           value={intro}
           onChange={(event) => setIntro(event.target.value)}
-          placeholder="Optional date or greeting before the sections."
+          placeholder={copy.openingPlaceholder}
           className={fieldClass}
         />
       </div>
       <div className="rounded-xl border border-line bg-secondary-soft px-4 py-3">
-        <p className="text-sm font-semibold text-primary">ഉള്ളടക്കം</p>
+        <p className="text-sm font-semibold text-primary">{copy.contents}</p>
         {contents.length ? (
           <ol className="mt-2 space-y-1 text-sm leading-6 text-ink">
             {contents.map((title, index) => (
@@ -55,34 +57,36 @@ export function ArticleComposer({ content }: { content: string }) {
             ))}
           </ol>
         ) : (
-          <p className="mt-1 text-sm text-muted">Add a section title and it appears here, then on the article page.</p>
+          <p className="mt-1 text-sm text-muted">{copy.contentsEmpty}</p>
         )}
       </div>
       {sections.map((section, index) => (
         <fieldset key={index} className="space-y-3 rounded-xl border border-line p-4">
-          <legend className="px-1 text-sm font-semibold text-ink">Section {index + 1}</legend>
+          <legend className="px-1 text-sm font-semibold text-ink">
+            {copy.section} {index + 1}
+          </legend>
           <div>
-            <Label htmlFor={`section-title-${index}`}>Section title</Label>
+            <Label htmlFor={`section-title-${index}`}>{copy.sectionTitle}</Label>
             <input
               id={`section-title-${index}`}
               value={section.title}
               onChange={(event) => update(index, { title: event.target.value })}
-              placeholder="This line becomes one ഉള്ളടക്കം item"
+              placeholder={copy.sectionTitlePlaceholder}
               className={fieldClass}
             />
           </div>
           <div>
-            <Label htmlFor={`section-byline-${index}`}>Written by</Label>
+            <Label htmlFor={`section-byline-${index}`}>{copy.writtenBy}</Label>
             <input
               id={`section-byline-${index}`}
               value={section.byline}
               onChange={(event) => update(index, { byline: event.target.value })}
-              placeholder="Optional author of this section"
+              placeholder={copy.writtenByPlaceholder}
               className={fieldClass}
             />
           </div>
           <div>
-            <Label htmlFor={`section-body-${index}`}>Section text</Label>
+            <Label htmlFor={`section-body-${index}`}>{copy.sectionText}</Label>
             <textarea
               id={`section-body-${index}`}
               rows={8}
@@ -93,24 +97,24 @@ export function ArticleComposer({ content }: { content: string }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-primary" onClick={() => update(index, { body: insert(section.body, "### ") })}>
-              Subheading
+              {copy.subheading}
             </button>
             <button type="button" className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-primary" onClick={() => update(index, { body: insert(section.body, "- ") })}>
-              List item
+              {copy.listItem}
             </button>
             <button type="button" className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-primary" onClick={() => update(index, { body: insert(section.body, "---") })}>
-              Divider
+              {copy.divider}
             </button>
             <button type="button" className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-primary" onClick={() => update(index, { body: insert(section.body, "> ") })}>
-              Pull quote
+              {copy.pullQuote}
             </button>
           </div>
           <div className="flex flex-wrap gap-3 text-sm font-semibold">
             <button type="button" className="text-primary disabled:opacity-40" disabled={index === 0} onClick={() => move(index, -1)}>
-              Move up
+              {copy.moveUp}
             </button>
             <button type="button" className="text-primary disabled:opacity-40" disabled={index === sections.length - 1} onClick={() => move(index, 1)}>
-              Move down
+              {copy.moveDown}
             </button>
             <button
               type="button"
@@ -119,7 +123,7 @@ export function ArticleComposer({ content }: { content: string }) {
                 setSections((current) => (current.length === 1 ? [emptySection()] : current.filter((_, item) => item !== index)))
               }
             >
-              Remove
+              {copy.remove}
             </button>
           </div>
         </fieldset>
@@ -129,7 +133,7 @@ export function ArticleComposer({ content }: { content: string }) {
         className="rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary"
         onClick={() => setSections((current) => [...current, emptySection()])}
       >
-        Add section
+        {copy.addSection}
       </button>
     </div>
   );

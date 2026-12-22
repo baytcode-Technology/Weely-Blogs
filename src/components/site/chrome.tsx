@@ -13,7 +13,7 @@ export function PageHeader({
   return (
     <header className="mb-10">
       <p className="text-xs font-semibold tracking-[0.24em] text-secondary uppercase">{eyebrow}</p>
-      <h1 className="mt-3 font-serif text-5xl leading-tight text-primary sm:text-6xl">{title}</h1>
+      <h1 className="mt-3 font-serif text-5xl leading-snug text-primary sm:text-6xl">{title}</h1>
       {subtitle ? <p className="mt-3 max-w-2xl text-lg text-muted">{subtitle}</p> : null}
     </header>
   );
@@ -21,7 +21,7 @@ export function PageHeader({
 
 export function LatestHeading() {
   return (
-    <h2 className="font-serif text-4xl text-ink">
+    <h2 className="font-serif text-4xl leading-snug text-ink">
       Latest Articles
       <span className="mt-3 block h-px w-16 bg-secondary" />
     </h2>
@@ -50,7 +50,7 @@ export function Breadcrumbs({ items }: { items: Array<{ href?: string; label: st
 export function EmptyFrame({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-2xl border border-dashed border-line bg-card px-6 py-16 text-center">
-      <h2 className="font-serif text-3xl text-primary">{title}</h2>
+      <h2 className="font-serif text-3xl leading-snug text-primary">{title}</h2>
       <p className="mx-auto mt-3 max-w-md text-muted">{body}</p>
     </div>
   );

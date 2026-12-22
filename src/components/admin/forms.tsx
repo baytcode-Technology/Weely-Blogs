@@ -23,29 +23,32 @@ import {
   TextField,
 } from "@/components/admin/ui";
 import { ArticleComposer } from "@/components/admin/article-composer";
+import { useAdminLang } from "@/components/admin/lang";
 import { initialActionState } from "@/lib/types";
 import type { Author, Blog, Settings, Topic } from "@/lib/types";
 
 export function HeroForm({ settings }: { settings: Settings }) {
+  const { copy } = useAdminLang();
   const [state, action, pending] = useActionState(saveHeroAction, initialActionState);
   return (
     <FormCard>
       <form action={action} key={settings.updated_at} className="relative grid items-start gap-8 lg:grid-cols-[1fr_0.9fr]">
         <Sheen pending={pending} />
         <div className="space-y-4">
-          <TextField label="Eyebrow" name="hero_eyebrow" defaultValue={settings.hero_eyebrow} required />
-          <TextField label="Title" name="hero_title" defaultValue={settings.hero_title} required />
-          <TextField label="Subtitle" name="hero_subtitle" defaultValue={settings.hero_subtitle} multiline required />
-          <SaveButton pending={pending} label="Save hero" />
+          <TextField label={copy.eyebrow} name="hero_eyebrow" defaultValue={settings.hero_eyebrow} required />
+          <TextField label={copy.title} name="hero_title" defaultValue={settings.hero_title} required />
+          <TextField label={copy.subtitle} name="hero_subtitle" defaultValue={settings.hero_subtitle} multiline required />
+          <SaveButton pending={pending} label={copy.saveHero} />
           <FormMessage state={state} />
         </div>
-        <ImageField current={settings.hero_image_url} hint="Recommended 1600 by 900" />
+        <ImageField current={settings.hero_image_url} hint={copy.heroHint} />
       </form>
     </FormCard>
   );
 }
 
 export function AuthorsForm({ authors }: { authors: Author[] }) {
+  const { copy } = useAdminLang();
   const [state, action, pending] = useActionState(saveAuthorAction, initialActionState);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [seenNonce, setSeenNonce] = useState(0);
@@ -58,16 +61,16 @@ export function AuthorsForm({ authors }: { authors: Author[] }) {
           <Sheen pending={pending} />
           <input type="hidden" name="id" value={editing?.id ?? ""} />
           <div className="space-y-4">
-            <TextField label="Name" name="name" defaultValue={editing?.name ?? ""} required />
-            <TextField label="Role" name="role" defaultValue={editing?.role ?? ""} required />
-            <TextField label="Bio" name="bio" defaultValue={editing?.bio ?? ""} multiline required />
-            <SaveButton pending={pending} label={editing ? "Update author" : "Add author"} />
+            <TextField label={copy.name} name="name" defaultValue={editing?.name ?? ""} required />
+            <TextField label={copy.role} name="role" defaultValue={editing?.role ?? ""} required />
+            <TextField label={copy.bio} name="bio" defaultValue={editing?.bio ?? ""} multiline required />
+            <SaveButton pending={pending} label={editing ? copy.updateAuthor : copy.addAuthor} />
             <FormMessage state={state} />
           </div>
-          <ImageField current={editing?.avatar_url ?? null} hint="A square portrait works best." />
+          <ImageField current={editing?.avatar_url ?? null} hint={copy.portraitHint} />
         </form>
       </FormCard>
-      <DataTable caption="Authors" headers={["Name", "Role", "Topics path", "Actions"]}>
+      <DataTable caption={copy.authors} headers={[copy.name, copy.role, copy.topicsPath, copy.actions]}>
         {authors.map((author) => (
           <tr key={author.id}>
             <td className="px-5 py-3">{author.name}</td>
@@ -75,7 +78,7 @@ export function AuthorsForm({ authors }: { authors: Author[] }) {
             <td className="px-5 py-3 text-muted">/authors/{author.slug}</td>
             <td className="px-5 py-3">
               <button type="button" className="mr-4 text-sm font-semibold text-primary" onClick={() => { setSeenNonce(state.nonce); setEditingId(author.id); }}>
-                Edit
+                {copy.edit}
               </button>
               <RemoveButton label={author.name} onRemove={() => deleteAuthorAction(author.id)} />
             </td>
@@ -87,6 +90,7 @@ export function AuthorsForm({ authors }: { authors: Author[] }) {
 }
 
 export function TopicsForm({ authors, topics }: { authors: Author[]; topics: Topic[] }) {
+  const { copy } = useAdminLang();
   const [state, action, pending] = useActionState(saveTopicAction, initialActionState);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [seenNonce, setSeenNonce] = useState(0);
@@ -99,7 +103,7 @@ export function TopicsForm({ authors, topics }: { authors: Author[]; topics: Top
           <Sheen pending={pending} />
           <input type="hidden" name="id" value={editing?.id ?? ""} />
           <div>
-            <Label htmlFor="author_id">Author</Label>
+            <Label htmlFor="author_id">{copy.author}</Label>
             <select
               id="author_id"
               name="author_id"
@@ -114,13 +118,13 @@ export function TopicsForm({ authors, topics }: { authors: Author[]; topics: Top
               ))}
             </select>
           </div>
-          <TextField label="Title" name="title" defaultValue={editing?.title ?? ""} required />
-          <TextField label="Description" name="description" defaultValue={editing?.description ?? ""} multiline required />
-          <SaveButton pending={pending} label={editing ? "Update topic" : "Add topic"} />
+          <TextField label={copy.title} name="title" defaultValue={editing?.title ?? ""} required />
+          <TextField label={copy.description} name="description" defaultValue={editing?.description ?? ""} multiline required />
+          <SaveButton pending={pending} label={editing ? copy.updateTopic : copy.addTopic} />
           <FormMessage state={state} />
         </form>
       </FormCard>
-      <DataTable caption="Topics" headers={["Title", "Author", "Actions"]}>
+      <DataTable caption={copy.topics} headers={[copy.title, copy.author, copy.actions]}>
         {topics.map((topic) => {
           const author = authors.find((item) => item.id === topic.author_id);
           return (
@@ -129,7 +133,7 @@ export function TopicsForm({ authors, topics }: { authors: Author[]; topics: Top
               <td className="px-5 py-3 text-muted">{author?.name}</td>
               <td className="px-5 py-3">
                 <button type="button" className="mr-4 text-sm font-semibold text-primary" onClick={() => { setSeenNonce(state.nonce); setEditingId(topic.id); }}>
-                  Edit
+                  {copy.edit}
                 </button>
                 <RemoveButton label={topic.title} onRemove={() => deleteTopicAction(topic.id)} />
               </td>
@@ -152,6 +156,7 @@ export function ArticlesForm({
   blogs: Blog[];
   editingSlug?: string;
 }) {
+  const { copy } = useAdminLang();
   const [state, action, pending] = useActionState(saveArticleAction, initialActionState);
   const preset = blogs.find((blog) => blog.slug === editingSlug) ?? null;
   const [editingId, setEditingId] = useState<number | null>(preset?.id ?? null);
@@ -172,7 +177,7 @@ export function ArticlesForm({
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <Label htmlFor="author_id">Author</Label>
+                <Label htmlFor="author_id">{copy.author}</Label>
                 <select
                   id="author_id"
                   value={authorId}
@@ -192,7 +197,7 @@ export function ArticlesForm({
                 </select>
               </div>
               <div>
-                <Label htmlFor="topic_id">Topic</Label>
+                <Label htmlFor="topic_id">{copy.topic}</Label>
                 <select
                   id="topic_id"
                   name="topic_id"
@@ -209,24 +214,24 @@ export function ArticlesForm({
                 </select>
               </div>
             </div>
-            <TextField label="Title" name="title" defaultValue={editing?.title ?? ""} required />
-            <TextField label="Excerpt" name="excerpt" defaultValue={editing?.excerpt ?? ""} multiline rows={3} required />
-            <TextField label="Category" name="category_label" defaultValue={editing?.category_label ?? "Article"} />
+            <TextField label={copy.title} name="title" defaultValue={editing?.title ?? ""} required />
+            <TextField label={copy.excerpt} name="excerpt" defaultValue={editing?.excerpt ?? ""} multiline rows={3} required />
+            <TextField label={copy.category} name="category_label" defaultValue={editing?.category_label ?? "Article"} />
             <TextField
-              label="Published"
+              label={copy.published}
               name="published_at"
               type="date"
               defaultValue={(editing?.published_at ?? new Date().toISOString()).slice(0, 10)}
               required
             />
             <ArticleComposer key={editing?.id ?? "new"} content={editing?.content ?? ""} />
-            <SaveButton pending={pending} label={editing ? "Update article" : "Add article"} />
+            <SaveButton pending={pending} label={editing ? copy.updateArticle : copy.addArticle} />
             <FormMessage state={state} />
           </div>
-          <ImageField current={editing?.cover_url ?? null} hint="A wide cover, about 1600 by 900." />
+          <ImageField current={editing?.cover_url ?? null} hint={copy.coverHint} />
         </form>
       </FormCard>
-      <DataTable caption="Articles" headers={["Title", "Topic", "Date", "Actions"]}>
+      <DataTable caption={copy.articles} headers={[copy.title, copy.topic, copy.date, copy.actions]}>
         {blogs
           .slice()
           .sort((a, b) => b.published_at.localeCompare(a.published_at))
@@ -245,7 +250,7 @@ export function ArticlesForm({
                     setAuthorId(nextTopic?.author_id ?? authors[0]?.id ?? 0);
                     setTopicId(blog.topic_id);
                   }}>
-                    Edit
+                    {copy.edit}
                   </button>
                   <RemoveButton label={blog.title} onRemove={() => deleteArticleAction(blog.id)} />
                 </td>

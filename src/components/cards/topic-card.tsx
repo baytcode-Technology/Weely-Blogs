@@ -14,7 +14,7 @@ export function TopicCardView({ topic, index = 0 }: { topic: TopicCard; index?: 
     >
       <StarMark className="h-11 w-11 shrink-0 text-secondary" />
       <span className="min-w-0 flex-1">
-        <span className="block font-serif text-2xl text-ink">{topic.title}</span>
+        <span className="block font-serif text-2xl leading-snug text-ink">{topic.title}</span>
         <span className="mt-1 block text-sm text-muted">{topic.description}</span>
         <span className="mt-1 block text-sm text-muted">
           {topic.articleCount} {topic.articleCount === 1 ? "article" : "articles"}

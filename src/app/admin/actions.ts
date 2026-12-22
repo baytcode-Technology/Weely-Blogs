@@ -1,7 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { ADMIN_LANG_COOKIE, parseAdminLang, type AdminLang } from "@/lib/admin-copy";
 import {
   deleteAuthor,
   deleteBlog,
@@ -66,6 +68,15 @@ export async function signInAction(_prev: ActionState, formData: FormData): Prom
     return { ok: false, message: "This account is not an admin.", nonce: Date.now() };
   }
   redirect("/admin");
+}
+
+export async function setAdminLangAction(lang: AdminLang) {
+  const store = await cookies();
+  store.set(ADMIN_LANG_COOKIE, parseAdminLang(lang), {
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: "lax",
+  });
 }
 
 export async function signOutAction() {

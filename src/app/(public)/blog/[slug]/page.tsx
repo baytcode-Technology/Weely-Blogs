@@ -63,7 +63,7 @@ async function ArticleScreen({ params }: { params: Promise<{ slug: string }> }) 
       <ArticleBody content={content} />
       {related.length ? (
         <section className="mt-12">
-          <h2 className="font-serif text-2xl text-ink">More from this topic</h2>
+          <h2 className="font-serif text-2xl leading-snug text-ink">More from this topic</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {related.map((item) => (
               <RelatedCard key={item.slug} article={item} />

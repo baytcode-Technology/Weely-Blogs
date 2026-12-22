@@ -38,12 +38,12 @@ async function AuthorScreen({ params }: { params: Promise<{ slug: string }> }) {
         <Avatar name={author.name} src={author.avatar_url} className="h-36 w-36 text-3xl" />
         <div>
           <p className="text-xs font-semibold tracking-[0.22em] text-secondary uppercase">{author.role}</p>
-          <h1 className="mt-2 font-serif text-4xl text-primary sm:text-5xl">{author.name}</h1>
+          <h1 className="mt-2 font-serif text-4xl leading-snug text-primary sm:text-5xl">{author.name}</h1>
           <p className="mt-4 max-w-xl text-lg leading-8 text-muted">{author.bio}</p>
           <span className="mt-5 block h-px w-40 bg-secondary" />
         </div>
       </section>
-      <h2 className="mt-10 mb-5 font-serif text-3xl text-ink">Topics</h2>
+      <h2 className="mt-10 mb-5 font-serif text-3xl leading-snug text-ink">Topics</h2>
       {topics.length ? (
         <div className="grid gap-4 md:grid-cols-2">
           {topics.map((topic, index) => (

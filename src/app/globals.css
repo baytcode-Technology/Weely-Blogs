@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-source), var(--font-malayalam-face), var(--font-arabic-face), sans-serif;
-  --font-serif: var(--font-fraunces), var(--font-malayalam-serif), var(--font-arabic-face), Georgia, serif;
+  --font-sans: var(--font-malayalam-face), var(--font-arabic-face), sans-serif;
+  --font-serif: var(--font-malayalam-serif), var(--font-arabic-face), serif;
   --font-malayalam: var(--font-malayalam-face), "Noto Sans Malayalam", sans-serif;
   --font-arabic: var(--font-arabic-face), "Noto Naskh Arabic", serif;
   --color-primary: #14532d;
@@ -27,6 +27,20 @@ body {
   background-size: 240px 240px;
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.35;
 }
 
 ::selection {

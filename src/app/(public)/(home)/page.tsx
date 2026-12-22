@@ -36,7 +36,7 @@ async function Hero() {
     <section className="rise grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
       <div>
         <p className="text-xs font-semibold tracking-[0.28em] text-secondary">{settings.hero_eyebrow}</p>
-        <h1 className="mt-4 font-serif text-5xl leading-[1.05] text-primary sm:text-6xl">
+        <h1 className="mt-4 font-serif text-5xl leading-snug text-primary sm:text-6xl">
           <HeroTitle title={settings.hero_title} />
         </h1>
         <p className="mt-5 max-w-md text-lg leading-8 text-muted">{settings.hero_subtitle}</p>

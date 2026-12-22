@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
+import { useAdminLang } from "@/components/admin/lang";
+import { removeConfirm, translateAdminMessage } from "@/lib/admin-copy";
 import { cn } from "@/lib/format";
 import type { ActionState } from "@/lib/types";
 
 export function AdminHeading({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <header className="mb-6">
-      <h1 className="font-serif text-4xl text-ink">{title}</h1>
+      <h1 className="font-serif text-4xl leading-snug text-ink">{title}</h1>
       <p className="mt-2 text-muted">{subtitle}</p>
     </header>
   );
@@ -59,18 +61,24 @@ export function TextField({
 }
 
 export function FormMessage({ state }: { state: ActionState }) {
+  const { lang } = useAdminLang();
   if (!state.message) return null;
-  return <p className={cn("text-sm", state.ok ? "text-success" : "text-primary")}>{state.message}</p>;
+  return (
+    <p className={cn("text-sm", state.ok ? "text-success" : "text-primary")}>
+      {translateAdminMessage(lang, state.message)}
+    </p>
+  );
 }
 
 export function SaveButton({ pending, label }: { pending: boolean; label: string }) {
+  const { copy } = useAdminLang();
   return (
     <button
       type="submit"
       disabled={pending}
       className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-70"
     >
-      {pending ? "Saving…" : label}
+      {pending ? copy.saving : label}
     </button>
   );
 }
@@ -91,6 +99,7 @@ export function ImageField({
   current: string | null;
   hint: string;
 }) {
+  const { copy } = useAdminLang();
   const [preview, setPreview] = useState(current);
   return (
     <div>
@@ -105,7 +114,7 @@ export function ImageField({
         )}
       </div>
       <label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">
-        <span aria-hidden="true">↑</span> Change image
+        <span aria-hidden="true">↑</span> {copy.changeImage}
         <input
           type="file"
           name="image"
@@ -138,7 +147,7 @@ export function DataTable({
 }) {
   return (
     <section className="mt-8 overflow-hidden rounded-2xl border border-line bg-card">
-      <h2 className="border-b border-line px-5 py-4 font-serif text-2xl text-ink">{caption}</h2>
+      <h2 className="border-b border-line px-5 py-4 font-serif text-2xl leading-snug text-ink">{caption}</h2>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="text-muted">
@@ -164,6 +173,7 @@ export function RemoveButton({
   label: string;
   onRemove: () => Promise<ActionState>;
 }) {
+  const { lang, copy } = useAdminLang();
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   return (
@@ -172,15 +182,15 @@ export function RemoveButton({
       disabled={pending}
       className="text-sm text-muted hover:text-primary"
       onClick={() => {
-        if (!window.confirm(`Remove ${label}?`)) return;
+        if (!window.confirm(removeConfirm(lang, label))) return;
         setPending(true);
         void onRemove().then((result) => {
-          setMessage(result.message);
+          setMessage(translateAdminMessage(lang, result.message));
           setPending(false);
         });
       }}
     >
-      {pending ? "Removing…" : message || "Remove"}
+      {pending ? copy.removing : message || copy.remove}
     </button>
   );
 }
