@@ -22,6 +22,10 @@ function fail(error: { message: string } | null) {
   throw new Error("The library could not be read.");
 }
 
+function readFailed(error: unknown) {
+  console.error(error instanceof Error ? error.message : "The library could not be read.");
+}
+
 async function fetchRemoteBundle(): Promise<Bundle> {
   const supabase = createPublicClient();
   const [authors, topics, blogs, settings] = await Promise.all([
@@ -46,7 +50,14 @@ export async function getBundle(): Promise<Bundle> {
   "use cache";
   cacheLife("minutes");
   cacheTag("authors", "topics", "blogs", "settings");
-  if (hasPublicSupabase()) return fetchRemoteBundle();
+  if (hasPublicSupabase()) {
+    try {
+      return await fetchRemoteBundle();
+    } catch (error) {
+      readFailed(error);
+      return emptyBundle();
+    }
+  }
   if (process.env.NODE_ENV === "development") return readLocal();
   return emptyBundle();
 }
@@ -186,5 +197,10 @@ export async function searchLibrary(query: string): Promise<SearchResults> {
   const q = query.trim().slice(0, 80);
   if (!q) return { authors: [], topics: [], articles: [] };
   if (!hasPublicSupabase()) return searchBundle(await getBundle(), q);
-  return searchRemote(q);
+  try {
+    return await searchRemote(q);
+  } catch (error) {
+    readFailed(error);
+    return { authors: [], topics: [], articles: [] };
+  }
 }
