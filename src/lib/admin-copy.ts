@@ -158,7 +158,7 @@ const ml: { [K in keyof typeof en]: string } = {
   tryAgain: "വീണ്ടും ശ്രമിക്കുക",
 };
 
-export type AdminCopy = typeof en;
+export type AdminCopy = { [K in keyof typeof en]: string };
 
 export function adminCopy(lang: AdminLang): AdminCopy {
   return lang === "en" ? en : ml;
